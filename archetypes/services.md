@@ -1,5 +1,5 @@
 +++
-archetype = "regions"
+archetype = "services"
 title = "{{ replace .Name "-" " " | title }}"
 weight = 20
 +++

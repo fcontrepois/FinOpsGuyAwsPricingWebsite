@@ -1,7 +1,7 @@
 # this is a required setting for this theme to appear on https://themes.gohugo.io/
 # change this to a value appropriate for you; if your site is served from a subdirectory
 # set it like "https://example.com/mysite/"
-baseURL = "https://http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/"
+baseURL = "https://example.com"
 
 # canonicalization will only be used for the sitemap.xml and index.xml files;
 # if set to false, a site served from a subdirectory will generate wrong links
@@ -126,8 +126,8 @@ title = "AWS Pricing made understandable"
   disableNextPrev = false
   disableLandingPageButton = true
   titleSeparator = "::"
-  themeVariant = "neon"
-  #themeVariant = [ "auto", "relearn-light", "relearn-dark", "learn", "neon", "blue", "green", "red" ]
+  #themeVariant = "neon"
+  themeVariant = [ "auto", "relearn-light", "relearn-dark", "learn", "neon", "blue", "green", "red" ]
   themeVariantAuto = [ "relearn-light", "relearn-dark" ]
   disableSeoHiddenPages = true
   # this is for the stylesheet generator to allow for interactivity in Mermaid
@@ -137,13 +137,13 @@ title = "AWS Pricing made understandable"
   mermaidZoom = true
   additionalContentLanguage = [ "en" ]
 
-[deployment]
+#[deployment]
 # By default, files are uploaded in an arbitrary order.
 # Files that match the regular expressions in the "Order" list
 # will be uploaded first, in the listed order.
-order = [".jpg$", ".gif$"]
+#order = [".jpg$", ".gif$"]
 
 [[deployment.targets]]
-name = "AWS"
-URL = "s3://aws.frankcontrepois.com?region=us-east-1"
+#name = "AWS"
+#URL = "s3://blablabla?region=us-east-1"
 # cloudFrontDistributionID = "E2YURDWP5TADB8"
