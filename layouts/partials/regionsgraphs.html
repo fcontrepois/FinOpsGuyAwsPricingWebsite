@@ -6,8 +6,8 @@ var vlSpec1 = {
   "data": {"url": "/csv/number_of_services_per_region.csv"},
   "mark": "bar",
   "encoding": {
-    "x": {"field": "regioncode", "type": "nominal", "sort": "-y"},
-    "y": {"field": "count", "type": "quantitative"}
+    "x": {"field": "regioncode", "type": "nominal", "sort": "-y", "title": "Region"},
+    "y": {"field": "count", "type": "quantitative", "title": "# of services"}
   }
 }
 vegaEmbed('#vis1', vlSpec1);
