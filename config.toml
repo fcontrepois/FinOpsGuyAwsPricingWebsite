@@ -136,3 +136,14 @@ title = "AWS Pricing made understandable"
   mermaidInitialize = "{ \"securityLevel\": \"loose\" }"
   mermaidZoom = true
   additionalContentLanguage = [ "en" ]
+
+[deployment]
+# By default, files are uploaded in an arbitrary order.
+# Files that match the regular expressions in the "Order" list
+# will be uploaded first, in the listed order.
+order = [".jpg$", ".gif$"]
+
+[[deployment.targets]]
+name = "AWS"
+URL = "s3://aws.frankcontrepois.com?region=us-east-1"
+# cloudFrontDistributionID = "E2YURDWP5TADB8"
