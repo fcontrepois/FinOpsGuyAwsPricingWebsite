@@ -11,7 +11,7 @@ This page is a summary of all regions.
 <script>
 var vlSpec1 = {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "/csv/number_of_services_per_region.csv"},
+  "data": {"url": "http://data.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/FinOpsGuyAwsPricingData/number_of_services_per_region.csv"},
   "mark": "bar",
   "encoding": {
     "x": {"field": "regioncode", "type": "nominal", "sort": "-y", "title": "Region"},
