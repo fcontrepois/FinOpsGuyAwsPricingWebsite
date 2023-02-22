@@ -13,7 +13,7 @@ Why do we care about regions? AWS price lists are per region, it seems that AWS 
 <script>
 var vlSpec2 = {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "/csv/s3FirstGbPerRegion.csv"},
+  "data": {"url": "http://data.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv"},
   "mark": "bar",
   "encoding": {
     "x": {"field": "Region Code", "type": "nominal", "sort": "y", "title": "Region"},
