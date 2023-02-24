@@ -7,12 +7,12 @@ Params:
 4. field of quantitative data (can be count)
 5. legend of the previous field
 6. sort by (optional)
-7. highlight (optional)
 -->
 
 {{ $id_num := index .Params 0 }}
 {{ $div := printf "%s%d" "vis" $id_num }}
 {{ $script_id := printf "%s%d" "vlSpec" $id_num }}
+{{ $region_selected := default "" .Page.File.BaseFileName }}
 <div id="{{$div}}"></div>
 
 <script>
@@ -25,7 +25,7 @@ var {{ safeJS $script_id }} = {
     "y": {"field": "{{ index .Params 4 }}", "type": "quantitative", "title": "{{ index .Params 5 }}"},
     "color": {
       "condition": {
-        "test": {"field": "{{ index .Params 2 }}", "equal": "{{ default "" (index .Params 7) }}"},
+        "test": {"field": "{{ index .Params 2 }}", "equal": "{{  $region_selected }}"},
         "value": "red"
       }
     }
