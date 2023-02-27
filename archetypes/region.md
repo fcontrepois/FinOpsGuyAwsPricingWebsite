@@ -4,11 +4,11 @@ title = "{{ replace .Name "-" " " | title }}"
 weight = 10
 +++
 
-# S3 Standard - First GB price
+## S3 Standard - First GB price
 
 {{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
 
-# T3.micro - OD cost
+## T3.micro - OD cost
 
 {{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
 
