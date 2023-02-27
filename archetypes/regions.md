@@ -9,14 +9,14 @@ This page is a summary of all regions.
 
 Regions are important for AWS pricing as each region has a price list; the same product in different regions can (and often does) have a different price.
 
+**WARNING**: AWS pricing is inconsistent across services. S3 pricing is incomplete for South Africa, while some services list the China region, other do not. Anyway, we can still have some learning.
+
 ## Finding a way to compare prices per region
 S3 Standard is, with EC2, one of the oldest (mature) services of AWS. One Gigabyte of S3 storage in any region is the same, so if the price is different between regions it is due to region's specific factors, this is probably a mix of real-estate prices, energy costs, and probably taxes.
 
 Now that we agree (hopefully) on the first GB of S3 Standard as the unit, let's see how much it costs for each region.
 
 {{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per first S3 GB" y >}}
-
-!!!!!!!! It seems that some regions do not the have pricing for the first GB of S3. At the time of writing Cape Town is one of these regions. !!!!!!!!
 
 I find interesting that regions seems to be in buckets of prices with various regions having the same price. Let's see if this grouping applies to t3.micro, one of the simplest instance type, available everywhere. 
 
