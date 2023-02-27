@@ -21,7 +21,7 @@ I find interesting that regions seems to be in buckets of prices with various re
 
 {{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "OD price of t3.micro" y >}}
 
-I am surprise by GovCloud. It is one of the costliest for storage, but kind of average price for t3.micro. This is maybe because in GovCloud the information is more protected and so costs more, while running a VM does not have such overhead.
+I am surprise by [GovCloud East 1 (and 2)](http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/). It is one of the costliest for storage, but kind of average price for t3.micro. This is maybe because in [GovCloud](http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/) the information is more protected and so costs more, while running a VM does not have such overhead.
 
 ## Not all regions are created equal (in term of services)
 
