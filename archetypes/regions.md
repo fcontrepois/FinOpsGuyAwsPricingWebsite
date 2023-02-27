@@ -14,17 +14,17 @@ S3 Standard is, with EC2, one of the oldest (mature) services of AWS. One Gigaby
 
 Now that we agree (hopefully) on the first GB of S3 Standard as the unit, let's see how much it costs for each region.
 
-{{< graphs/bar-nom-quant 1 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
+{{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
 
 I find interesting that regions seems to be in buckets of prices with various regions having the same price. Let's see if this grouping applies to t3.micro, one of the simplest instance type, available everywhere. 
 
-{{< graphs/bar-nom-quant 1 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
+{{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
 
 ## Not all regions are created equal (in term of services)
 
 The other important topic about regions is that not every region has every service, some regions have more services than other.
 
-{{< graphs/bar-nom-quant 2 "number_of_services_per_region.csv" "regioncode" "Region Code" "count" "# of services" -y >}}
+{{< graphs/bar-nom-quant 300 "number_of_services_per_region.csv" "regioncode" "Region Code" "count" "# of services" -y >}}
 
 ## Sustainability
 The third important element is how green is a datacentre? Unfortunatly the data is not easily available, but I will search and see how to include being green as part of this page. 
