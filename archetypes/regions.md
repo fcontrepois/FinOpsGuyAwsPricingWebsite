@@ -3,15 +3,14 @@ archetype = "regions"
 title = "{{ replace .Name "-" " " | title }}"
 weight = 10
 +++
-This page is a summary of all regions. 
+
+**WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.
 
 # Investigation about regions
 
 Regions are important for AWS pricing as each region has a price list; the same product in different regions can (and often does) have a different price.
 
-**WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.
-
-## Finding a way to compare prices per region
+## Finding some ways to compare prices per region
 S3 Standard is, with EC2, one of the oldest (mature) services of AWS. One Gigabyte of S3 storage in any region is the same, so if the price is different between regions it is due to region's specific factors, this is probably a mix of real-estate prices, energy costs, and probably taxes.
 
 Now that we agree (hopefully) on the first GB of S3 Standard as the unit, let's see how much it costs for each region.
@@ -21,6 +20,8 @@ Now that we agree (hopefully) on the first GB of S3 Standard as the unit, let's 
 I find interesting that regions seems to be in buckets of prices with various regions having the same price. Let's see if this grouping applies to t3.micro, one of the simplest instance type, available everywhere. 
 
 {{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "OD price of t3.micro" y >}}
+
+I am surprise by GovCloud. It is one of the costliest for storage, but kind of average price for t3.micro. This is maybe because in GovCloud the information is more protected and so costs more, while running a VM does not have such overhead.
 
 ## Not all regions are created equal (in term of services)
 
