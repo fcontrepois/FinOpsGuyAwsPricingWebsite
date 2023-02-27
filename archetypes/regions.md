@@ -14,13 +14,13 @@ S3 Standard is, with EC2, one of the oldest (mature) services of AWS. One Gigaby
 
 Now that we agree (hopefully) on the first GB of S3 Standard as the unit, let's see how much it costs for each region.
 
-{{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
+{{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per first S3 GB" y >}}
 
 !!!!!!!! It seems that some regions do not the have pricing for the first GB of S3. At the time of writing Cape Town is one of these regions. !!!!!!!!
 
 I find interesting that regions seems to be in buckets of prices with various regions having the same price. Let's see if this grouping applies to t3.micro, one of the simplest instance type, available everywhere. 
 
-{{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
+{{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "OD price of t3.micro" y >}}
 
 ## Not all regions are created equal (in term of services)
 
