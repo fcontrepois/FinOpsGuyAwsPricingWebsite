@@ -4,6 +4,8 @@ title = "{{ replace .Name "-" " " | title }}"
 weight = 10
 +++
 
+**WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa. 
+
 ## S3 Standard - First GB price
 
 {{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}

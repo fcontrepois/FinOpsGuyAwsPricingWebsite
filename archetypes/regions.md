@@ -9,7 +9,7 @@ This page is a summary of all regions.
 
 Regions are important for AWS pricing as each region has a price list; the same product in different regions can (and often does) have a different price.
 
-**WARNING**: AWS pricing is inconsistent across services. S3 pricing is incomplete for South Africa, while some services list the China region, other do not. Anyway, we can still have some learning.
+**WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.
 
 ## Finding a way to compare prices per region
 S3 Standard is, with EC2, one of the oldest (mature) services of AWS. One Gigabyte of S3 storage in any region is the same, so if the price is different between regions it is due to region's specific factors, this is probably a mix of real-estate prices, energy costs, and probably taxes.
