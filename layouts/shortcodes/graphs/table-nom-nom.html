@@ -1,0 +1,36 @@
+<!--
+Params:
+0. id of graph
+1. url of data
+2. field of nominal data
+3. legend of the previous field
+4. field of quantitative data (can be count)
+5. legend of the previous field
+6. sort by (optional)
+7. highlight something (optional)
+-->
+
+{{ $id_num := index .Params 0 }}
+{{ $div := printf "%s%d" "vis" $id_num }}
+{{ $script_id := printf "%s%d" "vlSpec" $id_num }}
+{{ $region_selected := default .Page.File.BaseFileName (index .Params 7) }}
+<div id="{{$div}}"></div>
+
+<script>
+var {{ safeJS $script_id }} = {
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "http://data.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/FinOpsGuyAwsPricingData/{{ index .Params 1 }}"},
+  "mark": "rect",
+  "encoding": {
+    "x": {"field": "{{ index .Params 2 }}", "type": "nominal", "sort": "{{ default "" (index .Params 6) }}", "title": "{{ index .Params 3 }}", "orient": "top"},
+    "y": {"field": "{{ index .Params 4 }}", "type": "nominal", "title": "{{ index .Params 5 }}"},
+    "color": {
+      "condition": {
+        "test": {"field": "{{ index .Params 2 }}", "equal": "{{  $region_selected }}"},
+        "value": "red"
+      }
+    }
+  }
+}
+vegaEmbed('#{{safeJS  $div}}', {{ safeJS $script_id }});
+</script>

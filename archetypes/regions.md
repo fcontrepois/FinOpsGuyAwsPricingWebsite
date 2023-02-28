@@ -29,6 +29,8 @@ The other important topic about regions is that not every region has every servi
 
 {{< graphs/bar-nom-quant 300 "number_of_services_per_region.csv" "regioncode" "Region Code" "count" "# of services" -y >}}
 
+{{< graphs/table-nom-nom 311 "services_to_regions.csv" "regioncode" "Region" "service" "Service" >}}
+
 ## Sustainability
 The third important element is how green is a datacentre? Unfortunatly the data is not easily available, but I will search and see how to include being green as part of this page. 
 
