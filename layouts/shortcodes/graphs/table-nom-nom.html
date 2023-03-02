@@ -22,7 +22,7 @@ var {{ safeJS $script_id }} = {
   "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/{{ index .Params 1 }}"},
   "mark": "rect",
   "encoding": {
-    "x": {"field": "{{ index .Params 2 }}", "type": "nominal", "sort": "{{ default "" (index .Params 6) }}", "title": "{{ index .Params 3 }}", "orient": "top"},
+    "x": {"field": "{{ index .Params 2 }}", "type": "nominal", "sort": "{{ default "" (index .Params 6) }}", "title": "{{ index .Params 3 }}", "axis": {"orient": "top"}},
     "y": {"field": "{{ index .Params 4 }}", "type": "nominal", "title": "{{ index .Params 5 }}"},
     "color": {
       "condition": {
