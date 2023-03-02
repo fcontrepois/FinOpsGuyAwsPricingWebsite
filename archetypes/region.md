@@ -14,9 +14,13 @@ weight = 10
 
 {{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
 
-## Services per region
+## Number of services per region
 
 {{< graphs/bar-nom-quant 300 "number_of_services_per_region.csv" "regioncode" "Region Code" "count" "# of services" -y >}}
+
+## Service to region mapping
+
+{{< graphs/table-nom-nom 311 "region_to_service.csv" "regioncode" "Region" "service" "Service" >}}
 
 ## Sustainability
 TBD
