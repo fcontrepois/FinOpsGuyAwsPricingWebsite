@@ -31,6 +31,53 @@ The other important topic about regions is that not every region has every servi
 
 {{< graphs/table-nom-nom 311 "region_to_service.csv" "regioncode" "Region" "service" "Service" >}}
 
+First of all there is at least one mistake; LAX is not a real AWS region yet it is returned as one in the pricing documentation.
+
+## Regions with all the services
+None.
+
+My assumption that us-east-1 has everything is wrong. Based on the pricing data, us-east-1 does not have:
+- Device Farm
+- Ground Station
+- IoT 1-click
+- Honeycode
+
+## Services available in all regions
+- Certificate Manager
+- CloudFormation
+- CloudTrail
+- CodeDeploy
+- Config
+- Database Migration service...strange
+- Events
+- Lambda. It feels like AWS is using old EC2 hardware for Lambda
+- SQS
+- Secret Manager
+- System Manager
+- X-ray (!!!)
+- API Gateway
+- CloudWatch
+- DynamoDB
+- EC2
+  - Data Transfer (obvious)
+  - ELB
+  - VPC
+- Elastic Container Registry - ECR
+- ECF, what is that?
+- EFS
+- ES (Elastic Search I guess)
+- ElastiCache
+- Kinesis
+- RDS 
+- RedShift
+- S3, including Glacier Deep Archive
+- SNS
+- SWF
+- States
+- Elastic Map Reduce (that's a surprise)
+- KMS
+
+
 ## Sustainability
 The third important element is how green is a datacentre? Unfortunatly the data is not easily available, but I will search and see how to include being green as part of this page. 
 
