@@ -24,7 +24,7 @@ async function fetchDataReturnTable() {
 
 fetchDataReturnTable().then(
   tb => {
-    tb=tb.orderby(aq.desc({{$orderby }}));
+    tb=tb.orderby({{$orderby }});
     document.getElementById({{ $div }}).innerHTML = tb.toHTML(
       {
         limit: {{ $limit }},
