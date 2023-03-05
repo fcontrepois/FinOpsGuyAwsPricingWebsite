@@ -1,0 +1,15 @@
+<div id="output"></div>
+
+<script>
+async function fetchData() {
+  data = await aq.loadCSV("http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv")
+  console.log("one: ["+data+"]")
+  tb = aq.table(data)
+    .orderby('Location');
+  document.getElementById('output').innerHTML = tb.toHTML();
+}
+
+fetchData();
+
+</script>
+
