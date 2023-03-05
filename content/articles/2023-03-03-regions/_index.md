@@ -6,7 +6,7 @@ weight = 10
 
 # Archero start
 
-{{< graphs/archero_load >}}
+{{< graphs/archero_load 1 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5>}}
 
 # Archero stop
 
