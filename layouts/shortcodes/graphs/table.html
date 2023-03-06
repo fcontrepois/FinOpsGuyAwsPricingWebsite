@@ -4,6 +4,7 @@ Params:
 1. url of data
 2. order by
 3. limit number
+4. sort empty (asc) or desc
 -->
 
 {{ $id_num := index .Params 0 }}
@@ -11,6 +12,13 @@ Params:
 {{ $div := printf "%s%d" "table" $id_num }}
 {{ $orderby := index .Params 2 }}
 {{ $limit := index .Params 3 }}
+{{ $sort := "" }}
+{{ if eq (index .Params 4) "desc" }}
+  {{ $sort = (printf "aq.desc(\"%s\")" $orderby) | safeJS  }}
+{{ else }}
+  {{ $sort = $orderby }}
+{{ end }}
+
 
 <div id={{ $div }} style="font-size: 14px;"></div>
 
@@ -24,7 +32,7 @@ async function fetchDataReturnTable() {
 
 fetchDataReturnTable().then(
   tb => {
-    tb=tb.orderby({{$orderby }});
+    tb=tb.orderby({{$sort}});
     document.getElementById({{ $div }}).innerHTML = tb.toHTML(
       {
         limit: {{ $limit }},
