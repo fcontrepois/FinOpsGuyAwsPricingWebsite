@@ -128,7 +128,7 @@ title = "AWS Pricing made understandable"
   titleSeparator = "::"
   #themeVariant = "neon"
   themeVariant = [ "auto", "relearn-light", "relearn-dark", "learn", "neon", "blue", "green", "red" ]
-  themeVariantAuto = [ "relearn-light", "relearn-dark" ]
+  themeVariantAuto = [ "relearn-light" ]
   disableSeoHiddenPages = true
   # this is for the stylesheet generator to allow for interactivity in Mermaid
   # graphs; you usually will not need it and you should remove this for
