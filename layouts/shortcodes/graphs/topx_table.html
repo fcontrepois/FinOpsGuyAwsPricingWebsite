@@ -6,10 +6,6 @@ Params:
 3. limit number
 -->
 
-<!-- 
-{{< graphs/bottom5_table 1 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" >}}
--->
-
 {{ $id_num := index .Params 0 }}
 {{ $url := index .Params 1 }}
 {{ $div := printf "%s%d" "table" $id_num }}
@@ -28,7 +24,7 @@ async function fetchDataReturnTable() {
 
 fetchDataReturnTable().then(
   tb => {
-    tb=tb.orderby(aq.desc({{ $orderby}}));
+    tb=tb.orderby({{$orderby }});
     document.getElementById({{ $div }}).innerHTML = tb.toHTML(
       {
         limit: {{ $limit }},
