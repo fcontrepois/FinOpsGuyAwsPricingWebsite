@@ -4,24 +4,38 @@ title = "Investigating regions - March 2023"
 weight = 10
 +++
 
-**WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.
+{{% notice style="warning" title="Warning!" icon="skull-crossbones" %}}
+AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.
+{{% /notice %}}
+
+
+Data valid on the 4 March 2023
 
 <hr/>
+
+## Intro
 
 Regions are important for AWS pricing as each region has a price list; the same product in different regions can (and often does) have a different price.
 
 ## Finding some ways to compare prices per region
-S3 Standard is, with EC2, one of the oldest (mature) services of AWS. One Gigabyte of S3 storage in any region is the same, so if the price is different between regions it is due to region's specific factors, this is probably a mix of real-estate prices, energy costs, and probably taxes.
+S3 is, with EC2, one of the oldest (mature) services of AWS. One Gigabyte of S3 storage is delivered in the say way in any region. I assume that differences in price between regions are due to the regions' specific factors, for example real-estate prices, energy costs, and probably taxes.
 
-Now that we agree (hopefully) on the first GB of S3 Standard as the unit, let's see how much it costs for each region.
+Now that I think I found a good the unit of measure, let's see how much the price changes per region.
 
 ![S3 first GB price](2023-03-05-1.svg)
 
-I find interesting that regions seems to be in buckets of prices with various regions having the same price. Let's see if this grouping applies to t3.micro, one of the simplest instance type, available everywhere. 
+{{% notice style="tip" title="Tip" %}}
+You can access monthly updated data and graphs on regions by going to the [Regions page](/regions). From there, at the bottom of the page, you can deep dive into each region.
+{{% /notice %}}
+
+It seems that multiple regions have exacly the same price, as if there were buckets of regions. 
+Let's see if this grouping is the same when using the price of one hour of t3.micro (one of the simplest instance type, available everywhere). 
 
 ![t3.micro price per region](2023-03-05-2.svg)
 
-I am surprise by [GovCloud East 1 (and 2)](http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/). It is one of the costliest for storage, but kind of average price for t3.micro. This is maybe because in [GovCloud](http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/) the information is more protected and so costs more, while running a VM does not have such overhead.
+No! The prices are distributed differently. 
+
+I am surprise by [GovCloud East 1 (and 2)](http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/). It is one of the costliest region for storage, but kind of average for t3.micro; maybe because in [GovCloud](http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/) the data needs higher levels of admin and protection over what is normally available in the commercial cloud, while running a VM does not have such overhead.
 
 ## Not all regions are created equal (in term of services)
 
@@ -29,14 +43,17 @@ The other important topic about regions is that not every region has every servi
 
 ![Number of services per region](2023-03-05-3.svg)
 
+{{% notice style="note" title="Oups" %}}
+There is a mistake in the AWS pricing files: LAX is not an AWS region, yet it is returned as one.
+{{% /notice %}}
+
 ![Services to region mapping](2023-03-05-4.svg)
 
-First of all there is at least one mistake; LAX is not a real AWS region yet it is returned as one in the pricing documentation.
+## Are there regions with all the services?
+None, us-east-1 does not have it all!
 
-## Regions with all the services
-None.
-
-My assumption that us-east-1 has everything is wrong. Based on the pricing data, us-east-1 does not have:
+My assumption that us-east-1 has everything is proven wrong. 
+Based on the pricing data, us-east-1 does not have:
 - Device Farm
 - Ground Station
 - IoT 1-click

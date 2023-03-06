@@ -11,11 +11,11 @@ weight = 10
 {{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
 
 ### TOP5 (cheaper) regions
-{{< graphs/topx_table 1 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5 >}}
+{{< graphs/table 1 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5 asc >}}
 
 ### Bottom5 (costlier) regions
 
-{{< graphs/bottomx_table 2 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5 >}}
+{{< graphs/table 2 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5 desc >}}
 
 
 ## T3.micro - OD cost
