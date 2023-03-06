@@ -4,12 +4,6 @@ title = "Investigating regions - March 2023"
 weight = 10
 +++
 
-# Archero start
-
-{{< graphs/archero_load 1 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5>}}
-
-# Archero stop
-
 **WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.
 
 <hr/>
