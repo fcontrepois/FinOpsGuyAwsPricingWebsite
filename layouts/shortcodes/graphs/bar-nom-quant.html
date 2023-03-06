@@ -20,7 +20,7 @@ Params:
 var {{ safeJS $script_id }} = {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
   "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/{{ index .Params 1 }}"},
-  "mark": "bar",
+  "mark": {"type": "bar","tooltip": true},
   "encoding": {
     "x": {"field": "{{ index .Params 2 }}", "type": "nominal", "sort": "{{ default "y" (index .Params 6) }}", "title": "{{ index .Params 3 }}"},
     "y": {"field": "{{ index .Params 4 }}", "type": "quantitative", "title": "{{ index .Params 5 }}"},
