@@ -10,7 +10,6 @@ Hello and welcome to, yet another, companion Frank Contrepois.
 - [The blog](https://frankcontrepois.com) to keep all the content connected together.
 - [The zettelkasten](https://zt.frankcontrepois.com) where I collect my ideas.
 - [AWS pricing data](http://aws.frankcontrepois.com) where I play with AWS pricing data.
-  - [My Data repository](http://data.frankcontrepois.com), a repository for data, not planned to be public at this time.
 
 aws.frankcontrepois.com documents my exploration of the AWS pricing. The plan is to write investigating articles, starting from a simple question and going deep into the details. I will use graphs to find the unexpected. 
 
