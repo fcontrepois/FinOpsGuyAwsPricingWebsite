@@ -16,6 +16,8 @@ Params:
 {{ $region_selected := default .Page.File.BaseFileName (index .Params 7) }}
 <div id="{{$div}}"></div>
 
+
+
 <script>
 var {{ safeJS $script_id }} = {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
