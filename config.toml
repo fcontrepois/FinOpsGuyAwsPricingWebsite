@@ -3,7 +3,7 @@
 # set it like "https://example.com/mysite/"
 baseURL = "http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/"
 
-googleAnalytics = 'G-6YD6LFWQFG'
+googleAnalytics = 'G-55GQ11K2C4'
 
 # canonicalization will only be used for the sitemap.xml and index.xml files;
 # if set to false, a site served from a subdirectory will generate wrong links
