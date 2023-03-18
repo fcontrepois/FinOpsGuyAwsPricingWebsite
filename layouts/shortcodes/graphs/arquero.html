@@ -7,7 +7,7 @@ Params:
 
 {{ $id_num := index .Params 0 }}
 {{ $url := index .Params 1 }}
-{{ $div := printf "%s%d" "aq" $id_num }} 
+{{ $aq_id := printf "%s%d" "aq_tb_" $id_num }} 
 
 <!-- substitution of known values -->
 <!-- _VAR1 -->
@@ -16,23 +16,8 @@ Params:
 <!-- _PAGENAME -->
 {{ $finalscript = strings.Replace $finalscript "_PAGENAME" .Page.File.BaseFileName }}
 
-<div id={{ $div }} style="font-size: 14px;"></div>
 
-<script>
-
-
-async function fetchDataReturnTable() {
-  data = await aq.loadCSV({{ $url }})
-  tb = await aq.table(data)
-  return tb;
-}
-
-fetchDataReturnTable().then(
-  tb => { 
+<script type="module">
+    var {{ safeJS $aq_id }} = await aq.loadCSV({{ safeURL $url }})
     {{ safeJS $finalscript }}
-    document.getElementById("aq100").innerHTML = finalHTML
-  }
-)
-
-
 </script>

@@ -22,22 +22,37 @@ weight = 10
 
 ### TOP5 (cheaper) regions
 
+
+<div id="aq_tb_100" style="font-size: 14px;"></div>
+
 {{< graphs/arquero 100 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
-  tb=tb.orderby("PricePerUnit");
-  finalHTML = tb.toHTML(
-    {
-      limit:  5 ,
-      style: {
-        th: "font-weight: bold;",
-        table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
+aq_tb_100=aq_tb_100.orderby("PricePerUnit");
+document.getElementById("aq_tb_100").innerHTML = aq_tb_100.toHTML((
+      {
+        limit: 5,
+        style: {
+          th: "font-weight: bold;",
+          table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
+        }
       }
-    }
-  );
+    ));
 {{< /graphs/arquero >}}
 
 ### Bottom5 (costlier) regions
 
-{{< graphs/table 2 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5 desc >}}
+<div id="aq_tb_200" style="font-size: 14px;"></div>
+{{< graphs/arquero 200 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
+aq_tb_200=aq_tb_200.orderby(aq.desc("PricePerUnit"));
+document.getElementById("aq_tb_200").innerHTML = aq_tb_200.toHTML((
+      {
+        limit: 5,
+        style: {
+          th: "font-weight: bold;",
+          table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
+        }
+      }
+    ));
+{{< /graphs/arquero >}}
 
 
 ## T3.micro - OD cost
