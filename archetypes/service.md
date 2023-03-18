@@ -12,9 +12,12 @@ weight = 20
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
   "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/region_to_service.csv"},
   "mark": {"type": "rect","tooltip": true},
+  "transform": [
+    {"filter": "datum.service == '_PAGENAME'"}
+  ],
   "encoding": {
     "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
-    "y": {"field": "service", "type": "nominal", "title": "Service"}
+    "y": {"field": "service", "type": "nominal"}
   }
 }
 {{< /graphs/vegalight >}}
