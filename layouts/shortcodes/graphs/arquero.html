@@ -1,0 +1,38 @@
+<!--
+Params:
+0. id of graph
+1. url of data
+2. _VAR1 substitute
+-->
+
+{{ $id_num := index .Params 0 }}
+{{ $url := index .Params 1 }}
+{{ $div := printf "%s%d" "aq" $id_num }} 
+
+<!-- substitution of known values -->
+<!-- _VAR1 -->
+{{ $_var1 := index .Params 1 }}
+{{ $finalscript := strings.Replace .Inner "_VAR1" $_var1 }}
+<!-- _PAGENAME -->
+{{ $finalscript = strings.Replace $finalscript "_PAGENAME" .Page.File.BaseFileName }}
+
+<div id={{ $div }} style="font-size: 14px;"></div>
+
+<script>
+
+
+async function fetchDataReturnTable() {
+  data = await aq.loadCSV({{ $url }})
+  tb = await aq.table(data)
+  return tb;
+}
+
+fetchDataReturnTable().then(
+  tb => { 
+    {{ safeJS $finalscript }}
+    document.getElementById("aq100").innerHTML = finalHTML
+  }
+)
+
+
+</script>

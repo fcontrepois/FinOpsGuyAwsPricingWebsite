@@ -21,7 +21,19 @@ weight = 10
 {{< /graphs/vegalight >}}
 
 ### TOP5 (cheaper) regions
-{{< graphs/table 1 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" "PricePerUnit" 5 asc >}}
+
+{{< graphs/arquero 100 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
+  tb=tb.orderby("PricePerUnit");
+  finalHTML = tb.toHTML(
+    {
+      limit:  5 ,
+      style: {
+        th: "font-weight: bold;",
+        table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
+      }
+    }
+  );
+{{< /graphs/arquero >}}
 
 ### Bottom5 (costlier) regions
 
