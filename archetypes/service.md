@@ -16,8 +16,18 @@ weight = 20
     {"filter": "datum.service == '_PAGENAME'"}
   ],
   "encoding": {
-    "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
-    "y": {"field": "service", "type": "nominal"}
+    "y": {
+      "field": "regioncode", 
+      "type": "nominal", 
+      "sort": "", 
+      "title": "Region"
+    },
+    "x": {
+      "field": "service", 
+      "type": "nominal",
+      "title": "",
+      "axis": {"orient": "top", "labelAngle":"-45"}
+    }
   }
 }
 {{< /graphs/vegalight >}}
