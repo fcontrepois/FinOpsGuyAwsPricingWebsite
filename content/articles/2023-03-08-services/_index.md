@@ -3,10 +3,25 @@ title = "Investigating services - March 2023"
 weight = 20
 +++
 
+## Intro
+
 Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.
 
-How many services are there on AWS? As of today (2023-03-09) [238](https://aws.amazon.com/products/).
+## How many services are they? 
+And does the data and website are a match?
+
+As of today (2023-03-09) the AWS website lists [238](https://aws.amazon.com/products/) services.
 ![238 services listed in AWS website](aws_products_number.png)
 
+{{% notice style="warning" title="note!" %}}
+On the 2023-03-18 the AWS website lists **237** services, one less (?!) than 9 days ago. 
+{{% /notice %}}
 
-From the data we get 202. We are missing 36 (I am not going to investigate that today.)
+At the same time, the list of services listed in the pricing data shows 202 services. 36 services are missing from the pricing data. It seems that some services 'in preview' do not have a pricing file. Services that are really a grouping of tools, like mainframe migration and Well Architected tool, also miss pricing.
+
+## Which service run in which region? 
+{{% notice style="note" title="Oups" %}}
+There is a mistake in the AWS pricing files: LAX is not an AWS region, yet it is returned as one.
+{{% /notice %}}
+
+![Services to region mapping](2023-03-05-4.svg)
