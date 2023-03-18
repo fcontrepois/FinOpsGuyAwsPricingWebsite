@@ -11,13 +11,13 @@ Params:
 
 <!-- substitution of known values -->
 <!-- _VAR1 -->
-{{ $_var1 := index .Params 1 }}
+{{ $_var1 := index .Params 2 }}
 {{ $finalscript := strings.Replace .Inner "_VAR1" $_var1 }}
 <!-- _PAGENAME -->
 {{ $finalscript = strings.Replace $finalscript "_PAGENAME" .Page.File.BaseFileName }}
 
 
 <script type="module">
-    var {{ safeJS $aq_id }} = await aq.loadCSV({{ safeURL $url }})
+    var tb = await aq.loadCSV({{ safeURL $url }})
     {{ safeJS $finalscript }}
 </script>

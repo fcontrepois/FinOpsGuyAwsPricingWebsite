@@ -21,13 +21,11 @@ weight = 10
 {{< /graphs/vegalight >}}
 
 ### TOP5 (cheaper) regions
-
-
 <div id="aq_tb_100" style="font-size: 14px;"></div>
 
 {{< graphs/arquero 100 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
-aq_tb_100=aq_tb_100.orderby("PricePerUnit");
-document.getElementById("aq_tb_100").innerHTML = aq_tb_100.toHTML((
+tb=tb.orderby("PricePerUnit");
+document.getElementById("aq_tb_100").innerHTML = tb.toHTML((
       {
         limit: 5,
         style: {
@@ -42,8 +40,8 @@ document.getElementById("aq_tb_100").innerHTML = aq_tb_100.toHTML((
 
 <div id="aq_tb_200" style="font-size: 14px;"></div>
 {{< graphs/arquero 200 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
-aq_tb_200=aq_tb_200.orderby(aq.desc("PricePerUnit"));
-document.getElementById("aq_tb_200").innerHTML = aq_tb_200.toHTML((
+tb=tb.orderby(aq.desc("PricePerUnit"));
+document.getElementById("aq_tb_200").innerHTML = tb.toHTML((
       {
         limit: 5,
         style: {
