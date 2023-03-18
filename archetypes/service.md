@@ -4,7 +4,10 @@ title = "{{ replace .Name "-" " " | title }}"
 weight = 20
 +++
 
-This page is a summary of one services.
+**WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa. 
 
-{{ partial "servicesgraphs.html" . }}
+## Where does the service run?
+
+
+
 

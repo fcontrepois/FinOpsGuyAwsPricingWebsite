@@ -8,19 +8,84 @@ weight = 10
 
 ## S3 Standard - First GB price
 
-{{< graphs/bar-nom-quant 100 "s3FirstGbPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
+{{< graphs/vegalight 101 >}}
+{
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv"},
+  "mark": {"type": "bar","tooltip": true},
+  "encoding": {
+    "x": {"field": "Region Code", "type": "nominal", "sort": "y", "title": "Region Code"},
+    "y": {"field": "PricePerUnit", "type": "quantitative", "title": "Price per unit"},
+    "color": {
+      "condition": {
+        "test": {"field": "Region Code", "equal": "_PAGENAME"},
+        "value": "red"
+      }
+    }
+  }
+}
+{{< /graphs/vegalight >}}
 
 ## T3.micro - OD cost
 
-{{< graphs/bar-nom-quant 200 "t3microOdHourPerRegion.csv" "Region Code" "Region Code" "PricePerUnit" "Price per unit" y >}}
+{{< graphs/vegalight 201 >}}
+{
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/t3microOdHourPerRegion.csv"},
+  "mark": {"type": "bar","tooltip": true},
+  "encoding": {
+    "x": {"field": "Region Code", "type": "nominal", "sort": "y", "title": "Region Code"},
+    "y": {"field": "PricePerUnit", "type": "quantitative", "title": "Price per unit"},
+    "color": {
+      "condition": {
+        "test": {"field": "Region Code", "equal": "_PAGENAME"},
+        "value": "red"
+      }
+    }
+  }
+}
+{{< /graphs/vegalight >}}
 
 ## Number of services per region
 
-{{< graphs/bar-nom-quant 300 "number_of_services_per_region.csv" "regioncode" "Region Code" "count" "# of services" -y >}}
+{{< graphs/vegalight 301 >}}
+{
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/number_of_services_per_region.csv"},
+  "mark": {"type": "bar","tooltip": true},
+  "encoding": {
+    "x": {"field": "regioncode", "type": "nominal", "sort": "-y", "title": "Region Code"},
+    "y": {"field": "count", "type": "quantitative", "title": "# of services"},
+    "color": {
+      "condition": {
+        "test": {"field": "regioncode", "equal": "_PAGENAME"},
+        "value": "red"
+      }
+    }
+  }
+}
+{{< /graphs/vegalight >}}
 
 ## Service to region mapping
 
-{{< graphs/table-nom-nom 311 "region_to_service.csv" "regioncode" "Region" "service" "Service" >}}
+{{< graphs/vegalight 401 >}}
+{
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/region_to_service.csv"},
+  "mark": {"type": "rect","tooltip": true},
+  "encoding": {
+    "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
+    "y": {"field": "service", "type": "nominal", "title": "Service"},
+    "color": {
+      "condition": {
+        "test": {"field": "regioncode", "equal": "_PAGENAME"},
+        "value": "red"
+      }
+    }
+  }
+}
+{{< /graphs/vegalight >}}
+
 
 ## Sustainability
 TBD
