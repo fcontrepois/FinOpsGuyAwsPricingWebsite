@@ -10,8 +10,10 @@ Params:
 {{ $div := printf "%s%d" "vis" $id_num }}
 
 <!-- substitution of known values -->
+<!-- _VAR1 -->
 {{ $_var1 := index .Params 1 }}
 {{ $finalscript := strings.Replace .Inner "_VAR1" $_var1 }}
+<!-- _PAGENAME -->
 {{ $finalscript = strings.Replace $finalscript "_PAGENAME" .Page.File.BaseFileName }}
 
 <div id="{{$div}}"></div>
