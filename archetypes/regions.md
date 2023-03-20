@@ -26,14 +26,14 @@ weight = 10
 {{< graphs/arquero 100 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
 tb=tb.orderby("PricePerUnit");
 document.getElementById("aq_tb_100").innerHTML = tb.toHTML((
-      {
-        limit: 5,
-        style: {
-          th: "font-weight: bold;",
-          table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
-        }
-      }
-    ));
+  {
+    limit: 5,
+    style: {
+      th: "font-weight: bold;",
+      table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
+    }
+  }
+));
 {{< /graphs/arquero >}}
 
 ### Bottom5 (costlier) regions
@@ -42,14 +42,14 @@ document.getElementById("aq_tb_100").innerHTML = tb.toHTML((
 {{< graphs/arquero 200 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv" >}}
 tb=tb.orderby(aq.desc("PricePerUnit"));
 document.getElementById("aq_tb_200").innerHTML = tb.toHTML((
-      {
-        limit: 5,
-        style: {
-          th: "font-weight: bold;",
-          table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
-        }
-      }
-    ));
+  {
+    limit: 5,
+    style: {
+      th: "font-weight: bold;",
+      table: "width:1px; white-space: nowrap; align: center; margin-left: auto; margin-right: auto;"
+    }
+  }
+));
 {{< /graphs/arquero >}}
 
 
