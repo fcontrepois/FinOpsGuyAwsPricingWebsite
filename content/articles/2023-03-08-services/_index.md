@@ -24,4 +24,7 @@ At the same time, the list of services listed in the pricing data shows 202 serv
 There is a mistake in the AWS pricing files: LAX is not an AWS region, yet it is returned as one.
 {{% /notice %}}
 
+There is a lot of white in the graph, more than I expected. Many services are available only in one region! How can that be possible, I expect AWS to have disaster recovery for each service, even the one running in a single region. My guess (another one) is that if, for example, CostExplorer starts to fail in us-east-1, it would automatically replicate in another region, and maybe the price list would be updated too.
+
 ![Services to region mapping](2023-03-05-4.svg)
+
