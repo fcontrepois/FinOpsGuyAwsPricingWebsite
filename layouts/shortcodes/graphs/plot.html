@@ -1,0 +1,32 @@
+<!--
+Params:
+0. id of graph
+1. url of the data
+2. _VAR1 substitute
+-->
+
+{{ $id_num := index .Params 0 }}
+{{ $div := printf "%s%d" "plot" $id_num }}
+{{ $script_id := printf "%s%d" "vlSpec" $id_num }}
+
+{{ $url := index .Params 1 }}
+
+<!-- substitution of known values -->
+<!-- _VAR1 -->
+{{ $_var1 := index .Params 2 }}
+{{ $finalscript := strings.Replace .Inner "_VAR1" $_var1 }}
+<!-- _PAGENAME -->
+{{ $finalscript = strings.Replace $finalscript "_PAGENAME" .Page.File.BaseFileName }}
+
+<div id="{{$div}}"></div>
+
+<script type="module">
+import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
+    d3.csv("{{safeURL $url}}",
+    function(data){
+        const gg = Plot.plot({
+          {{ safeJS $finalscript }}
+    });
+    document.getElementById({{$div}}).append(gg);
+    });
+</script>
