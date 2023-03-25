@@ -21,6 +21,7 @@ document.getElementById("aq_tb_100").innerHTML = tb.toHTML(
 );
 {{< /graphs/arquero >}}
 
+# Service and regions
 ## Service to region mapping
 {{< graphs/vegalight 401 >}}
 {
@@ -33,6 +34,10 @@ document.getElementById("aq_tb_100").innerHTML = tb.toHTML(
   }
 }
 {{< /graphs/vegalight >}}
+
+# Service and price
+
+# Service and instance
 
 ## All services
 

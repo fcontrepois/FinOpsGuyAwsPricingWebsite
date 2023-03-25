@@ -6,6 +6,8 @@ weight = 10
 
 **WARNING**: AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa. 
 
+# Regions and price
+
 ## S3 Standard - First GB price
 
 {{< graphs/vegalight 101 >}}
@@ -81,6 +83,7 @@ document.getElementById("aq_tb_200").innerHTML = tb.toHTML((
 }
 {{< /graphs/vegalight >}}
 
+# Region and Service
 ## Service to region mapping
 
 {{< graphs/vegalight 401 >}}
@@ -94,6 +97,8 @@ document.getElementById("aq_tb_200").innerHTML = tb.toHTML((
   }
 }
 {{< /graphs/vegalight >}}
+
+# Region and Instances
 
 ## Sustainability
 TBD
