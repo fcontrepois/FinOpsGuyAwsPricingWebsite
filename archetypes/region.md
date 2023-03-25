@@ -98,7 +98,7 @@ weight = 10
     "y": {"field": "gen", "type": "nominal", "title": "Generation"},
   "color": {
       "condition": {
-        "test": {"field": "regioncode", "equal": "_PAGENAME"},
+        "test": {"field": "RegionCode", "equal": "_PAGENAME"},
         "value": "red"
       }
     }
