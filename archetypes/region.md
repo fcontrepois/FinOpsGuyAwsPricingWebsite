@@ -11,7 +11,7 @@ weight = 10
 {{< graphs/vegalight 101 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/s3FirstGbPerRegion.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/s3FirstGbPerRegion.csv"},
   "mark": {"type": "bar","tooltip": true},
   "encoding": {
     "x": {"field": "Region Code", "type": "nominal", "sort": "y", "title": "Region Code"},
@@ -31,7 +31,7 @@ weight = 10
 {{< graphs/vegalight 201 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/t3microOdHourPerRegion.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/t3microOdHourPerRegion.csv"},
   "mark": {"type": "bar","tooltip": true},
   "encoding": {
     "x": {"field": "Region Code", "type": "nominal", "sort": "y", "title": "Region Code"},
@@ -51,7 +51,7 @@ weight = 10
 {{< graphs/vegalight 301 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/number_of_services_per_region.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/number_of_services_per_region.csv"},
   "mark": {"type": "bar","tooltip": true},
   "encoding": {
     "x": {"field": "regioncode", "type": "nominal", "sort": "-y", "title": "Region Code"},
@@ -71,7 +71,7 @@ weight = 10
 {{< graphs/vegalight 401 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingData/region_to_service.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"},
   "mark": {"type": "rect","tooltip": true},
   "encoding": {
     "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
