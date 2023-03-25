@@ -100,6 +100,18 @@ document.getElementById("aq_tb_200").innerHTML = tb.toHTML((
 
 # Region and Instances
 
+{{< graphs/vegalight 501 >}}
+{
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/generation_to_regions.csv"},
+  "mark": {"type": "rect","tooltip": true},
+  "encoding": {
+    "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
+    "y": {"field": "gen", "type": "nominal", "title": "Generation"}
+  }
+}
+{{< /graphs/vegalight >}}
+
 ## Sustainability
 TBD
 
