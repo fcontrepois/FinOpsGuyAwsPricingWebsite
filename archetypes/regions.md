@@ -106,7 +106,7 @@ document.getElementById("aq_tb_200").innerHTML = tb.toHTML((
   "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/generation_to_regions.csv"},
   "mark": {"type": "rect","tooltip": true},
   "encoding": {
-    "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
+    "x": {"field": "RegionCode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
     "y": {"field": "gen", "type": "nominal", "title": "Generation"}
   }
 }
