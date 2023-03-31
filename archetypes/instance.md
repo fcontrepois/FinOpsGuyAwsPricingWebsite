@@ -4,7 +4,7 @@ title = "{{ replace .Name "-" " " | title }}"
 weight = 1
 +++
 
-This page is a summary of one famaily of instances.
+This page is a summary of one instance family (i.e. the part of an instance name before the generation number).
 
 {{< graphs/vegalight 100 >}}
 {
