@@ -67,23 +67,4 @@ This page is a summary of all instances.
 }
 {{< /graphs/vegalight >}}
 
-## r6
-{{< graphs/vegalight 400 >}}
-{
-  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/gen_lnx_na_ppnorm.csv"},
-  "mark": {"type": "point","tooltip": true},
-  "transform":[
-    {"filter": "slice(datum.generation, 0, 1) === 'r'"},
-    {"filter": "datum.pricePerNomalUnit != 0"}
-  ],
-  "encoding": {
-    "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "y"},
-    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Price per nomal unit"},
-    "color": {"field": "Region Code", "type": "nominal"},
-    "shape": {"field": "Region Code", "type": "nominal"}
-  }
-}
-{{< /graphs/vegalight >}}
-
 {{% children sort="weight" %}}
