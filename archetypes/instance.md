@@ -6,6 +6,11 @@ weight = 1
 
 This page is a summary of one instance family (i.e. the part of an instance name before the generation number).
 
+{{% notice style="warning" title="note!" %}}
+As of 2023-03-31 only EC2 instance family get a graph.
+{{% /notice %}}
+
+
 {{< graphs/vegalight 100 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
