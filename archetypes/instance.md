@@ -12,11 +12,11 @@ This page is a summary of one famaily of instances.
   "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/gen_lnx_na_ppnorm.csv"},
   "mark": {"type": "point","tooltip": true},
   "transform":[
-    {"filter": "datum.instanceFamily) = _PAGENAME'"},
+    {"filter": "datum.instanceFamily === '_PAGENAME'"},
     {"filter": "datum.pricePerNomalUnit != 0"}
   ],
   "encoding": {
-    "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "y"},
+    "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "generation"},
     "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Price per nomal unit"},
     "color": {"field": "Region Code", "type": "nominal"},
     "shape": {"field": "Region Code", "type": "nominal"}
