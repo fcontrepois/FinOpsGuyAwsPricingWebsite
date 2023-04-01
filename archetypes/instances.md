@@ -12,7 +12,7 @@ This page is a summary of all instances.
 {{< graphs/vegalight 100 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/gen_lnx_na_ppvcpu.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_gen_lnx_na_yearlyprices.csv"},
   "mark": {"type": "bar","tooltip": true},
   "encoding": {
     "x": {"field": "Region Code", "type": "nominal", "title": "Region", "sort": "-y"},
@@ -30,7 +30,7 @@ This page is a summary of all instances.
 {{< graphs/vegalight 200 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/gen_lnx_na_ppvcpu.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_gen_lnx_na_yearlyprices.csv"},
   "mark": {"type": "point","tooltip": true},
   "encoding": {
     "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "y"},
@@ -51,7 +51,7 @@ This page is a summary of all instances.
 {{< graphs/vegalight 300 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/gen_lnx_na_ppnorm.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_gen_lnx_na_yearlyprices.csv"},
   "mark": {"type": "point","tooltip": true},
   "encoding": {
     "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "y"},

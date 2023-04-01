@@ -10,7 +10,7 @@ This page is a summary of one instance family (i.e. the part of an instance name
 {{< graphs/vegalight 100 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/gen_lnx_na_ppnorm.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_gen_lnx_na_yearlyprices.csv"},
   "mark": {"type": "point","tooltip": true},
   "transform":[
     {"filter": "datum.instanceFamily === '_PAGENAME'"},
