@@ -91,14 +91,14 @@ weight = 10
 {{< graphs/vegalight 501 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/generation_to_regions.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_generation_to_regions.csv"},
   "mark": {"type": "rect","tooltip": true},
   "encoding": {
-    "x": {"field": "RegionCode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
-    "y": {"field": "gen", "type": "nominal", "title": "Generation"},
+    "x": {"field": "Region Code", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
+    "y": {"field": "generation", "type": "nominal", "title": "Generation"},
   "color": {
       "condition": {
-        "test": {"field": "RegionCode", "equal": "_PAGENAME"},
+        "test": {"field": "Region Code", "equal": "_PAGENAME"},
         "value": "red"
       }
     }

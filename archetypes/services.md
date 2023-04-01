@@ -35,10 +35,6 @@ document.getElementById("aq_tb_100").innerHTML = tb.toHTML(
 }
 {{< /graphs/vegalight >}}
 
-# Service and price
-
-# Service and instance
-
 ## All services
 
 {{% children sort="weight" %}}
