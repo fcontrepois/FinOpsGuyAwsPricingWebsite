@@ -16,7 +16,7 @@ This page is a summary of all instances.
   "mark": {"type": "bar","tooltip": true},
   "encoding": {
     "x": {"field": "Region Code", "type": "nominal", "title": "Region", "sort": "-y"},
-    "y": {"field": "pricePervCPU", "type": "quantitative", "title": "pricePervCPU"},
+    "y": {"field": "pricePervCPU", "type": "quantitative", "title": "Yearly price per vCPU"},
     "color": {"field": "generation", "type": "nominal", "sort": "pricePervCPU"}
   },
   "transform":[
@@ -34,7 +34,7 @@ This page is a summary of all instances.
   "mark": {"type": "point","tooltip": true},
   "encoding": {
     "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "y"},
-    "y": {"field": "pricePervCPU", "type": "quantitative", "title": "Price per vCPU"},
+    "y": {"field": "pricePervCPU", "type": "quantitative", "title": "Yearly price per vCPU"},
     "color": {"field": "Region Code", "type": "nominal"},
     "shape": {"field": "Region Code", "type": "nominal"}
   },
@@ -55,7 +55,7 @@ This page is a summary of all instances.
   "mark": {"type": "point","tooltip": true},
   "encoding": {
     "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "y"},
-    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Price per nomal unit"},
+    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Yearly price per nomal unit"},
     "color": {"field": "Region Code", "type": "nominal"},
     "shape": {"field": "Region Code", "type": "nominal"}
   },

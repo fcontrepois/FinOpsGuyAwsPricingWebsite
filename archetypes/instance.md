@@ -18,7 +18,7 @@ This page is a summary of one instance family (i.e. the part of an instance name
   ],
   "encoding": {
     "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "generation"},
-    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Price per nomal unit"},
+    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Yearly price per nomal unit"},
     "color": {"field": "Region Code", "type": "nominal"},
     "shape": {"field": "Region Code", "type": "nominal"}
   }
