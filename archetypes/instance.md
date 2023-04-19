@@ -10,7 +10,7 @@ This page is a summary of one instance family (i.e. the part of an instance name
 {{< graphs/vegalight 100 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_gen_lnx_na_yearlyprices.csv"},
+  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/ec2_gen_lnx_na_prices.csv"},
   "mark": {"type": "point","tooltip": true},
   "transform":[
     {"filter": "datum.instanceFamily === '_PAGENAME'"},
@@ -18,7 +18,7 @@ This page is a summary of one instance family (i.e. the part of an instance name
   ],
   "encoding": {
     "x": {"field": "generation", "type": "nominal", "title": "Gen", "sort": "generation"},
-    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Yearly price per nomal unit"},
+    "y": {"field": "pricePerNomalUnit", "type": "quantitative", "title": "Price per nomal unit"},
     "color": {"field": "Region Code", "type": "nominal"},
     "shape": {"field": "Region Code", "type": "nominal"}
   }
