@@ -4,7 +4,7 @@ weight = 1
 alwaysopen=false
 +++
 
-# Wecome
+# Welcome
 
 Hello and welcome to, yet another, companion Frank Contrepois.
 - [The blog](https://frankcontrepois.com) to keep all the content connected together.
