@@ -9,7 +9,7 @@ This page is a summary of all services.
 ## Number of all services
 
 <div id="aq_tb_100"></div>
-{{< graphs/arquero 100 "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/services_all.csv" >}}
+{{< graphs/arquero 100 "https://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/services_all.csv" >}}
 tb=tb.rollup({count: d => op.count()});
 document.getElementById("aq_tb_100").innerHTML = tb.toHTML(
   {
@@ -26,7 +26,7 @@ document.getElementById("aq_tb_100").innerHTML = tb.toHTML(
 {{< graphs/vegalight 401 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"},
+  "data": {"url": "https://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"},
   "mark": {"type": "rect","tooltip": true},
   "encoding": {
     "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},

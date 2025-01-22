@@ -10,7 +10,7 @@ weight = 20
 {{< graphs/vegalight 401 >}}
 {
   $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-  "data": {"url": "http://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"},
+  "data": {"url": "https://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"},
   "mark": {"type": "rect","tooltip": true},
   "transform": [
     {"filter": "datum.service == '_PAGENAME'"}
