@@ -25,36 +25,14 @@ document.getElementById("aq_tb_100").innerHTML = tb.toHTML(
 ## Service to region mapping
 {{< graphs/vegalight 401 >}}
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "data": {
-    "url": "https://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"
-  },
-  "transform": [
-    {
-      "aggregate": [{"op": "count", "as": "count"}],
-      "groupby": ["service"]
-    },
-    {
-      "sort": [{"field": "count", "order": "descending"}]
-    }
-  ],
-  "mark": {"type": "rect", "tooltip": true},
+  $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+  "data": {"url": "https://data.frankcontrepois.com/FinOpsGuyAwsPricingElaboratedData/region_to_service.csv"},
+  "mark": {"type": "rect","tooltip": true},
   "encoding": {
-    "x": {
-      "field": "regioncode",
-      "type": "nominal",
-      "title": "Region",
-      "axis": {"orient": "top"}
-    },
-    "y": {
-      "field": "service",
-      "type": "nominal",
-      "sort": {"field": "count", "order": "descending"},
-      "title": "Service"
-    }
+    "x": {"field": "regioncode", "type": "nominal", "sort": "", "title": "Region", "axis": {"orient": "top"}},
+    "y": {"field": "service", "type": "nominal", "title": "Service"}
   }
 }
-
 {{< /graphs/vegalight >}}
 
 ## All services
