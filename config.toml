@@ -121,7 +121,7 @@ title = "AWS Pricing made understandable"
 [params]
   #editURL = "https://github.com/McShelby/hugo-theme-relearn/edit/main/exampleSite/content/"
   description = "AWS Pricing made understandable"
-  author = "Frank Contrepois"
+  author.name = "Frank Contrepois"
   showVisitedLinks = true
   collapsibleMenu = true
   disableBreadcrumb = false
