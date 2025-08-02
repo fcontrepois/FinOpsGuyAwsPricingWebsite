@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Investigating services - March 2023 on AWS pricing made clearer (kind of)</title>
+    <title>Investigating services - March 2023 :: AWS pricing made clearer (kind of)</title>
     <link>http://localhost:1313/articles/2023-03-08-services/index.html</link>
-    <description>Recent content in Investigating services - March 2023 on AWS pricing made clearer (kind of)</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language><atom:link href="http://localhost:1313/articles/2023-03-08-services/index.xml" rel="self" type="application/rss+xml" />
+    <description>Intro Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.&#xA;How many services are they? And does the data and website are a match?&#xA;As of today (2023-03-09) the AWS website lists 238 services.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <atom:link href="http://localhost:1313/articles/2023-03-08-services/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

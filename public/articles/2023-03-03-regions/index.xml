@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Investigating regions - March 2023 on AWS pricing made clearer (kind of)</title>
+    <title>Investigating regions - March 2023 :: AWS pricing made clearer (kind of)</title>
     <link>http://localhost:1313/articles/2023-03-03-regions/index.html</link>
-    <description>Recent content in Investigating regions - March 2023 on AWS pricing made clearer (kind of)</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language><atom:link href="http://localhost:1313/articles/2023-03-03-regions/index.xml" rel="self" type="application/rss+xml" />
+    <description>Warning! AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.&#xA;Data valid on the 4 March 2023&#xA;Intro Regions are important for AWS pricing as each region has a price list; the same product in different regions can (and often does) have a different price.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <atom:link href="http://localhost:1313/articles/2023-03-03-regions/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

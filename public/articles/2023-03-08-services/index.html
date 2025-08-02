@@ -1,45 +1,108 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
   <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.148.2">
-    <meta name="generator" content="Relearn 5.11.2+tip">
-    <meta name="description" content="AWS Pricing made understandable">
+    <meta name="generator" content="Relearn 8.0.0+9803d5122ebb3276acea823f476e9eb44f607862">
+    <meta name="description" content="Intro Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.
+How many services are they? And does the data and website are a match?
+As of today (2023-03-09) the AWS website lists 238 services.">
     <meta name="author" content="Frank Contrepois">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
+    <meta name="twitter:description" content="Intro Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.
+How many services are they? And does the data and website are a match?
+As of today (2023-03-09) the AWS website lists 238 services.">
+    <meta property="og:url" content="http://localhost:1313/articles/2023-03-08-services/index.html">
+    <meta property="og:site_name" content="AWS pricing made clearer (kind of)">
+    <meta property="og:title" content="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
+    <meta property="og:description" content="Intro Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.
+How many services are they? And does the data and website are a match?
+As of today (2023-03-09) the AWS website lists 238 services.">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="website">
+    <meta itemprop="name" content="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
+    <meta itemprop="description" content="Intro Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.
+How many services are they? And does the data and website are a match?
+As of today (2023-03-09) the AWS website lists 238 services.">
+    <meta itemprop="wordCount" content="249">
     <title>Investigating services - March 2023 :: AWS pricing made clearer (kind of)</title>
     <link href="../../articles/2023-03-08-services/index.xml" rel="alternate" type="application/rss+xml" title="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
     <link href="../../articles/2023-03-08-services/index.print.html" rel="alternate" type="text/html" title="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
-    <link href="../../images/logo.png?1754129584" rel="icon" type="image/png">
-    <!-- https://github.com/filamentgroup/loadCSS/blob/master/README.md#how-to-use -->
-    <link href="../../css/fontawesome-all.min.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/fontawesome-all.min.css?1754129584" rel="stylesheet"></noscript>
-    <link href="../../css/nucleus.css?1754129584" rel="stylesheet">
-    <link href="../../css/auto-complete.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/auto-complete.css?1754129584" rel="stylesheet"></noscript>
-    <link href="../../css/perfect-scrollbar.min.css?1754129584" rel="stylesheet">
-    <link href="../../css/fonts.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/fonts.css?1754129584" rel="stylesheet"></noscript>
-    <link href="../../css/theme.css?1754129584" rel="stylesheet">
-    <link href="../../css/theme-auto.css?1754129584" rel="stylesheet" id="variant-style">
-    <link href="../../css/variant.css?1754129584" rel="stylesheet">
-    <link href="../../css/print.css?1754129584" rel="stylesheet" media="print">
-    <link href="../../css/ie.css?1754129584" rel="stylesheet">
-    <script src="../../js/url.js?1754129584"></script>
-    <script src="../../js/variant.js?1754129584"></script>
+    <link href="../../images/logo.png?1754130446" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1754130446" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1754130446" defer></script>
+    <script src="../../js/search-lunr.js?1754130446" defer></script>
+    <script src="../../js/search.js?1754130446" defer></script>
     <script>
-      // hack to let hugo tell us how to get to the root when using relativeURLs, it needs to be called *url= for it to do its magic:
-      // https://github.com/gohugoio/hugo/blob/145b3fcce35fbac25c7033c91c1b7ae6d1179da8/transform/urlreplacers/absurlreplacer.go#L72
-      window.index_js_url="../../index.search.js";
-      var root_url="../../";
-      var baseUri=root_url.replace(/\/$/, '');
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1754130446";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1754130446" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1754130446" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1754130446" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1754130446" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1754130446" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1754130446" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1754130446" rel="stylesheet">
+    <link href="../../css/theme.css?1754130446" rel="stylesheet">
+    <link href="../../css/format-html.css?1754130446" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/articles\/2023-03-08-services\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableAnchorCopy=false;
+      window.relearn.disableAnchorScrolling=false;
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // legal
+      window.relearn.getItem = (s,n) => {return s.getItem(n)};
+      window.relearn.setItem = (s,n,v) => {return s.setItem(n,v)};
+      window.relearn.removeItem = (s,n) => {return s.removeItem(n)};
       // translations
-      window.T_Copy_to_clipboard = 'Copy to clipboard';
-      window.T_Copied_to_clipboard = 'Copied to clipboard!';
-      window.T_Copy_link_to_clipboard = 'Copy link to clipboard';
-      window.T_Link_copied_to_clipboard = 'Copied link to clipboard!';
-      window.T_No_results_found = 'No results found for \u0022{0}\u0022';
-      window.T_N_results_found = '{1} results found for \u0022{0}\u0022';
-      // some further base stuff
-      var baseUriFull='http:\/\/localhost:1313/';
-      window.variants && variants.init( [ 'auto', 'relearn-light', 'relearn-dark', 'learn', 'neon', 'blue', 'green', 'red' ] );
+      window.T_Copy_to_clipboard = `Copy to clipboard`;
+      window.T_Copied_to_clipboard = `Copied to clipboard!`;
+      window.T_Copy_link_to_clipboard = `Copy link to clipboard`;
+      window.T_Link_copied_to_clipboard = `Copied link to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'relearn-light', 'relearn-dark', 'learn', 'neon', 'blue', 'green', 'red' ];
+      window.relearn.customvariantname = "my-custom-variant";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.relearn.setItem(window.localStorage, window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.relearn.getItem(window.localStorage, window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.relearn.getItem(window.localStorage, window.relearn.absBaseUri + "/variant") ?? "";
+        if( variant == window.relearn.customvariantname ){
+        }else if( !variant || !window.relearn.themevariants.includes(variant) ){
+          variant = window.relearn.themevariants[0];
+          window.relearn.setItem(window.localStorage, window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
     </script>
 <script src="https://cdn.jsdelivr.net/npm/vega@5.22.1"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.1"></script>
@@ -53,181 +116,193 @@
   }
 </style>
   </head>
-  <body class="mobile-support html disableInlineCopyToClipboard" data-url="../../articles/2023-03-08-services/index.html">
-    <div id="body" class="default-animation">
-      <div id="sidebar-overlay"></div>
-      <div id="toc-overlay"></div>
-      <nav id="topbar" class="highlightable">
-        <div>
-          <div class="navigation">
-            <span class="nav nav-next topbar-link"><i class="fa fa-chevron-right fa-fw"></i></span>
-          </div>
-          <div class="navigation">
-            <a class="nav nav-prev topbar-link" href="../../articles/2023-03-03-regions/index.html" title="Investigating regions - March 2023 (&#129104;)"><i class="fas fa-chevron-left fa-fw"></i></a>
-          </div>
-          <div id="top-print-link">
-            <a class="print-link topbar-link" title='Print whole chapter (CTRL+ALT+p)' href="../../articles/2023-03-08-services/index.print.html">
-              <i class="fas fa-print fa-fw"></i>
-            </a>
-          </div>
-          <div id="breadcrumbs">
-            <span id="sidebar-toggle-span">
-              <a href="#" id="sidebar-toggle" class="topbar-link" title='Menu (CTRL+ALT+n)'><i class="fas fa-bars fa-fw"></i></a>
-            </span>
-            <span id="toc-menu" title='Table of Contents (CTRL+ALT+t)'><i class="fas fa-list-alt fa-fw"></i></span>
-            <ol class="links" itemscope itemtype="http://schema.org/BreadcrumbList">
-              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><a itemprop="item" href="../../index.html"><span itemprop="name">Home page</span></a><meta itemprop="position" content="1"> > </li>
-              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><a itemprop="item" href="../../articles/index.html"><span itemprop="name">Articles</span></a><meta itemprop="position" content="2"> > </li>
-              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><span itemprop="name">Investigating services - March 2023</span><meta itemprop="position" content="3"></li>
-            </ol>
-          </div>
-          <div class="default-animation progress">
-            <div class="toc-wrapper"><nav id="TableOfContents">
+  <body class="mobile-support html" data-url="../../articles/2023-03-08-services/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar">
+        <div class="topbar-wrapper">
+          <div class="topbar-sidebar-divider"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide"><button class="topbar-control" onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button>
+            </div>
+            <div class="topbar-button topbar-button-toc" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show"><button class="topbar-control" onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-list-alt"></i></button>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
   <ul>
     <li><a href="#intro">Intro</a></li>
     <li><a href="#how-many-services-are-they">How many services are they?</a></li>
     <li><a href="#which-service-run-in-which-region">Which service run in which region?</a></li>
   </ul>
 </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">Home page</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../articles/index.html"><span itemprop="name">Articles</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Investigating services - March 2023</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-print" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show"><a class="topbar-control" href="../../articles/2023-03-08-services/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a>
+            </div>
+            <div class="topbar-button topbar-button-prev" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show"><a class="topbar-control" href="../../articles/2023-03-03-regions/index.html" title="Investigating regions - March 2023 (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a>
+            </div>
+            <div class="topbar-button topbar-button-next" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show"><span class="topbar-control"><i class="fa-fw fas fa-chevron-right"></i></span>
+            </div>
+            <div class="topbar-button topbar-button-more" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show"><button class="topbar-control" onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </nav>
-      <main id="body-inner" class="highlightable default" tabindex="-1">
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable articles" tabindex="-1">
         <div class="flex-block-wrapper">
-          <div id="head-tags">
-          </div>
-          <article class="default">
+<article class="default">
+  <header class="headline">
+  </header>
+
 <h1 id="investigating-services---march-2023">Investigating services - March 2023</h1>
 
 <h2 id="intro">Intro</h2>
 <p>Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.</p>
 <h2 id="how-many-services-are-they">How many services are they?</h2>
 <p>And does the data and website are a match?</p>
-<p>As of today (2023-03-09) the AWS website lists <a href="https://aws.amazon.com/products/" target="_blank">238</a> services.
+<p>As of today (2023-03-09) the AWS website lists <a href="https://aws.amazon.com/products/" rel="external" target="_blank">238</a> services.
+<a href="#R-image-ea804cba67fd03afaaf4d8b04cba100c" class="lightbox-link"><img alt="238 services listed in AWS website" class="lazy lightbox figure-image" loading="lazy" src="../../articles/2023-03-08-services/aws_products_number.png" style=" height: auto; width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-ea804cba67fd03afaaf4d8b04cba100c"><img alt="238 services listed in AWS website" class="lazy lightbox lightbox-image" loading="lazy" src="../../articles/2023-03-08-services/aws_products_number.png"></a></p>
 
-<a href="#image-62577cef7b57665d861544aa9be659a1" class="lightbox-link">
-<img src="../../articles/2023-03-08-services/aws_products_number.png" alt="238 services listed in AWS website" style="height: auto; width: auto;" loading="lazy">
-</a>
-<a href="javascript:history.back();" class="lightbox" id="image-62577cef7b57665d861544aa9be659a1">
-<img src="../../articles/2023-03-08-services/aws_products_number.png" alt="238 services listed in AWS website" class="lightbox-image" loading="lazy">
-</a></p>
-
-<div class="box notices cstyle warning">
-  <div class="box-label"><i class="fa-fw fas fa-exclamation-triangle"></i> note!</div>
+<details open class=" box cstyle notices warning">
+  <summary class="box-label" tabindex="-1">
+    <i class="fa-fw fas fa-exclamation-triangle"></i> 
+    note!
+  </summary>
   <div class="box-content">
 <p>On the 2023-03-18 the AWS website lists <strong>237</strong> services, one less (?!) than 9 days ago.</p>
   </div>
-</div>
+</details>
 <p>At the same time, the list of services listed in the pricing data shows 202 services. 36 services are missing from the pricing data. It seems that some services &lsquo;in preview&rsquo; do not have a pricing file. Services that are really a grouping of tools, like mainframe migration and Well Architected tool, also miss pricing.</p>
 <h2 id="which-service-run-in-which-region">Which service run in which region?</h2>
 
-<div class="box notices cstyle note">
-  <div class="box-label"><i class="fa-fw fas fa-exclamation-circle"></i> Oups</div>
+<details open class=" box cstyle notices note">
+  <summary class="box-label" tabindex="-1">
+    <i class="fa-fw fas fa-exclamation-circle"></i> 
+    Oups
+  </summary>
   <div class="box-content">
 <p>There is a mistake in the AWS pricing files: LAX is not an AWS region, yet it is returned as one.</p>
   </div>
-</div>
+</details>
 <p>There is a lot of white in the graph, more than I expected. Many services are available only in one region! How can that be possible, I expect AWS to have disaster recovery for each service, even the one running in a single region. My guess (another one) is that if, for example, CostExplorer starts to fail in us-east-1, it would automatically replicate in another region, and maybe the price list would be updated too.</p>
-<p>
-<a href="#image-30da2984c415f0844afd261d70b01d05" class="lightbox-link">
-<img src="../../articles/2023-03-08-services/2023-03-05-4.svg" alt="Services to region mapping" style="height: auto; width: auto;" loading="lazy">
-</a>
-<a href="javascript:history.back();" class="lightbox" id="image-30da2984c415f0844afd261d70b01d05">
-<img src="../../articles/2023-03-08-services/2023-03-05-4.svg" alt="Services to region mapping" class="lightbox-image" loading="lazy">
-</a></p>
+<p><a href="#R-image-d22ea6479264f8da8f17f4ba0e7e3c98" class="lightbox-link"><img alt="Services to region mapping" class="lazy lightbox figure-image" loading="lazy" src="../../articles/2023-03-08-services/2023-03-05-4.svg" style=" height: auto; width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-d22ea6479264f8da8f17f4ba0e7e3c98"><img alt="Services to region mapping" class="lazy lightbox lightbox-image" loading="lazy" src="../../articles/2023-03-08-services/2023-03-05-4.svg"></a></p>
 
-            <footer class="footline">
-            </footer>
-          </article>
+  <footer class="footline">
+  </footer>
+</article>
         </div>
       </main>
     </div>
-    <aside id="sidebar" class="default-animation showVisitedLinks">
-      <div id="header-wrapper" class="default-animation">
-        <div id="header" class="default-animation">
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <div id="R-header" class="default-animation">
 <img src="../../images/logo.png"></img>
 
         </div>
-        <div class="searchbox default-animation">
-          <i class="fas fa-search" title="Search (CTRL+ALT+f)"></i>
-          <label class="a11y-only" for="search-by">Search</label>
-          <input data-search-input id="search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
-          <span data-search-clear=""><i class="fas fa-times"></i></span>
-        </div>
-        <script>
-          var contentLangs=['en'];
-        </script>
-        <script src="../../js/auto-complete.js?1754129584" defer></script>
-        <script src="../../js/lunr/lunr.min.js?1754129584" defer></script>
-        <script src="../../js/lunr/lunr.stemmer.support.min.js?1754129584" defer></script>
-        <script src="../../js/lunr/lunr.multi.min.js?1754129584" defer></script>
-        <script src="../../js/lunr/lunr.en.min.js?1754129584" defer></script>
-        <script src="../../js/search.js?1754129584" defer></script>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
       </div>
-      <div id="content-wrapper" class="highlightable">
-        <ul class="topics collapsible-menu">
-          <li data-nav-id="/articles/index.html" class="dd-item parent alwaysopen"><input type="checkbox" id="section-bb82010534ac1e0ee600f441abf21afa" aria-controls="subsections-bb82010534ac1e0ee600f441abf21afa" class="toggle" checked><label class="a11y-only toggle" for="section-bb82010534ac1e0ee600f441abf21afa" >Submenu Articles</label><a href="../../articles/index.html">Articles<i class="fas fa-check read-icon"></i></a><ul id="subsections-bb82010534ac1e0ee600f441abf21afa">
-          <li data-nav-id="/articles/2023-03-03-regions/index.html" class="dd-item"><a href="../../articles/2023-03-03-regions/index.html">Investigating regions - March 2023<i class="fas fa-check read-icon"></i></a></li>
-          <li data-nav-id="/articles/2023-03-08-services/index.html" class="dd-item active"><a href="../../articles/2023-03-08-services/index.html">Investigating services - March 2023<i class="fas fa-check read-icon"></i></a></li></ul></li>
-        </ul>
-        <div id="shortcuts">
-          <div class="nav-title">More</div>
-          <ul>
-            <li><a class="padding" href="https://frankcontrepois.com"><i class='fas fa-book-reader'></i> Blog</a></li>
-            <li><a class="padding" href="https://zt.frankcontrepois.com"><i class='fas fa-brain'></i> Digital garden</a></li>
-            <li><a class="padding" href="https://gohugo.io/"><i class='fas fa-fw fa-bookmark'></i> Hugo Documentation</a></li>
-            <li><a class="padding" href="../../tags/index.html"><i class='fas fa-fw fa-tags'></i> Tags</a></li>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks">
+          <ul class="space collapsible-menu">
           </ul>
         </div>
-        <div class="footermargin footerLangSwitch footerVariantSwitch footerVisitedLinks footerFooter showVariantSwitch showVisitedLinks showFooter"></div>
-        <hr class="default-animation footerLangSwitch footerVariantSwitch footerVisitedLinks footerFooter showVariantSwitch showVisitedLinks showFooter">
-        <div id="prefooter" class="footerLangSwitch footerVariantSwitch footerVisitedLinks showVariantSwitch showVisitedLinks">
-          <ul>
-            <li id="select-language-container" class="footerLangSwitch">
-              <div class="padding select-container">
-                <i class="fas fa-language fa-fw"></i>
-                <span>&nbsp;</span>
-                <div class="select-style">
-                  <label class="a11y-only" for="select-language">Language</label>
-                  <select id="select-language" onchange="location = baseUri + this.value;">
-                    <option lang="en" id="en" value="/articles/2023-03-08-services/index.html" selected>English</option>
-                  </select>
-                </div>
-                <div class="select-clear"></div>
-              </div>
-            </li>
-            <li id="select-variant-container" class="footerVariantSwitch showVariantSwitch">
-              <div class="padding select-container">
-                <i class="fas fa-paint-brush fa-fw"></i>
-                <span>&nbsp;</span>
-                <div class="select-style">
-                  <label class="a11y-only" for="select-variant">Theme</label>
-                  <select id="select-variant" onchange="window.variants && variants.changeVariant( this.value );">
-                    <option id="auto" value="auto" selected>Auto</option>
-                    <option id="relearn-light" value="relearn-light">Relearn Light</option>
-                    <option id="relearn-dark" value="relearn-dark">Relearn Dark</option>
-                    <option id="learn" value="learn">Learn</option>
-                    <option id="neon" value="neon">Neon</option>
-                    <option id="blue" value="blue">Blue</option>
-                    <option id="green" value="green">Green</option>
-                    <option id="red" value="red">Red</option>
-                  </select>
-                </div>
-                <div class="select-clear"></div>
-              </div>
-              <script>window.variants && variants.markSelectedVariant();</script>
-            </li>
-            <li class="footerVisitedLinks showVisitedLinks"><button class="padding" onclick="clearHistory();"><i class="fas fa-history fa-fw"></i> Clear History</button></li>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols">
+          <ul class="">
           </ul>
         </div>
-        <div id="footer" class="footerFooter showFooter">
-	    <p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
         </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/articles/index.html"><input type="checkbox" id="R-section-3016b1a32453def5df3ff65aae6d7795" aria-controls="R-subsections-3016b1a32453def5df3ff65aae6d7795" checked><label for="R-section-3016b1a32453def5df3ff65aae6d7795"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Articles</span></label><a class="padding" href="../../articles/index.html">Articles<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-3016b1a32453def5df3ff65aae6d7795" class="collapsible-menu">
+            <li class="" data-nav-id="/articles/2023-03-03-regions/index.html"><a class="padding" href="../../articles/2023-03-03-regions/index.html">Investigating regions - March 2023<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="active " data-nav-id="/articles/2023-03-08-services/index.html"><a class="padding" href="../../articles/2023-03-08-services/index.html">Investigating services - March 2023<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="https://frankcontrepois.com"><a class="padding" href="https://frankcontrepois.com" rel="external" target="_blank"><i class='fas fa-book-reader'></i> Blog<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="https://zt.frankcontrepois.com"><a class="padding" href="https://zt.frankcontrepois.com" rel="external" target="_blank"><i class='fas fa-brain'></i> Digital garden<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="https://gohugo.io/"><a class="padding" href="https://gohugo.io/" rel="external" target="_blank"><i class='fas fa-fw fa-bookmark'></i> Hugo Documentation<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/tags/"><a class="padding" href="../../tags/"><i class='fas fa-fw fa-tags'></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-auto" value="auto" selected>Auto</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark">Relearn Dark</option>
+                    <option id="R-select-variant-learn" value="learn">Learn</option>
+                    <option id="R-select-variant-neon" value="neon">Neon</option>
+                    <option id="R-select-variant-blue" value="blue">Blue</option>
+                    <option id="R-select-variant-green" value="green">Green</option>
+                    <option id="R-select-variant-red" value="red">Red</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="../../js/clipboard.min.js?1754129584" defer></script>
-    <script src="../../js/perfect-scrollbar.min.js?1754129584" defer></script>
-    <script src="../../js/theme.js?1754129584" defer></script>
+    <script src="../../js/clipboard/clipboard.min.js?1754130446" defer></script>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1754130446" defer></script>
+    <script src="../../js/theme.js?1754130446" defer></script>
   </body>
 </html>
