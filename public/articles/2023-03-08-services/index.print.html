@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.148.2">
+    <meta name="generator" content="Relearn 5.11.2+tip">
+    <meta name="description" content="AWS Pricing made understandable">
+    <meta name="author" content="Frank Contrepois">
+    <title>Investigating services - March 2023 :: AWS pricing made clearer (kind of)</title>
+    <link href="http://localhost:1313/articles/2023-03-08-services/index.html" rel="canonical" type="text/html" title="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
+    <link href="../../articles/2023-03-08-services/index.xml" rel="alternate" type="application/rss+xml" title="Investigating services - March 2023 :: AWS pricing made clearer (kind of)">
+    <link href="../../images/logo.png?1754129584" rel="icon" type="image/png">
+    <!-- https://github.com/filamentgroup/loadCSS/blob/master/README.md#how-to-use -->
+    <link href="../../css/fontawesome-all.min.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/fontawesome-all.min.css?1754129584" rel="stylesheet"></noscript>
+    <link href="../../css/nucleus.css?1754129584" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/auto-complete.css?1754129584" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar.min.css?1754129584" rel="stylesheet">
+    <link href="../../css/fonts.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/fonts.css?1754129584" rel="stylesheet"></noscript>
+    <link href="../../css/theme.css?1754129584" rel="stylesheet">
+    <link href="../../css/theme-auto.css?1754129584" rel="stylesheet" id="variant-style">
+    <link href="../../css/variant.css?1754129584" rel="stylesheet">
+    <link href="../../css/print.css?1754129584" rel="stylesheet" media="print">
+    <link href="../../css/format-print.css?1754129584" rel="stylesheet">
+    <link href="../../css/ie.css?1754129584" rel="stylesheet">
+    <script src="../../js/url.js?1754129584"></script>
+    <script src="../../js/variant.js?1754129584"></script>
+    <script>
+      // hack to let hugo tell us how to get to the root when using relativeURLs, it needs to be called *url= for it to do its magic:
+      // https://github.com/gohugoio/hugo/blob/145b3fcce35fbac25c7033c91c1b7ae6d1179da8/transform/urlreplacers/absurlreplacer.go#L72
+      window.index_js_url="../../index.search.js";
+      var root_url="../../";
+      var baseUri=root_url.replace(/\/$/, '');
+      // translations
+      window.T_Copy_to_clipboard = 'Copy to clipboard';
+      window.T_Copied_to_clipboard = 'Copied to clipboard!';
+      window.T_Copy_link_to_clipboard = 'Copy link to clipboard';
+      window.T_Link_copied_to_clipboard = 'Copied link to clipboard!';
+      window.T_No_results_found = 'No results found for \u0022{0}\u0022';
+      window.T_N_results_found = '{1} results found for \u0022{0}\u0022';
+      // some further base stuff
+      var baseUriFull='http:\/\/localhost:1313/';
+      window.variants && variants.init( [ 'auto', 'relearn-light', 'relearn-dark', 'learn', 'neon', 'blue', 'green', 'red' ] );
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/vega@5.22.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.21.2"></script>
+<script src="https://cdn.jsdelivr.net/npm/arquero@latest"></script>
+
+<style media="screen">
+   
+  .vega-actions a {
+    margin-right: 5px;
+  }
+</style>
+  </head>
+  <body class="mobile-support print disableInlineCopyToClipboard" data-url="../../articles/2023-03-08-services/index.html">
+    <div id="body" class="default-animation">
+      <div id="sidebar-overlay"></div>
+      <div id="toc-overlay"></div>
+      <nav id="topbar" class="highlightable">
+        <div>
+          <div id="breadcrumbs">
+            <span id="sidebar-toggle-span">
+              <a href="#" id="sidebar-toggle" class="topbar-link" title='Menu (CTRL+ALT+n)'><i class="fas fa-bars fa-fw"></i></a>
+            </span>
+            <ol class="links" itemscope itemtype="http://schema.org/BreadcrumbList">
+              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><a itemprop="item" href="../../index.html"><span itemprop="name">Home page</span></a><meta itemprop="position" content="1"> > </li>
+              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><a itemprop="item" href="../../articles/index.html"><span itemprop="name">Articles</span></a><meta itemprop="position" content="2"> > </li>
+              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><span itemprop="name">Investigating services - March 2023</span><meta itemprop="position" content="3"></li>
+            </ol>
+          </div>
+        </div>
+      </nav>
+      <main id="body-inner" class="highlightable default" tabindex="-1">
+        <div class="flex-block-wrapper">
+          <div id="head-tags">
+          </div>
+          <article class="default">
+<h1 id="investigating-services---march-2023">Investigating services - March 2023</h1>
+
+<h2 id="intro">Intro</h2>
+<p>Services are many. And this analysis will not match exalty what you see in the AWS console. Some services of AWS are free, so not in the pricing. Others are a subpart of a service, yet shown as a individual service, like VPC, LB and other services under EC2.</p>
+<h2 id="how-many-services-are-they">How many services are they?</h2>
+<p>And does the data and website are a match?</p>
+<p>As of today (2023-03-09) the AWS website lists <a href="https://aws.amazon.com/products/" target="_blank">238</a> services.
+
+<a href="#image-62577cef7b57665d861544aa9be659a1" class="lightbox-link">
+<img src="../../articles/2023-03-08-services/aws_products_number.png" alt="238 services listed in AWS website" style="height: auto; width: auto;" loading="lazy">
+</a>
+<a href="javascript:history.back();" class="lightbox" id="image-62577cef7b57665d861544aa9be659a1">
+<img src="../../articles/2023-03-08-services/aws_products_number.png" alt="238 services listed in AWS website" class="lightbox-image" loading="lazy">
+</a></p>
+
+<div class="box notices cstyle warning">
+  <div class="box-label"><i class="fa-fw fas fa-exclamation-triangle"></i> note!</div>
+  <div class="box-content">
+<p>On the 2023-03-18 the AWS website lists <strong>237</strong> services, one less (?!) than 9 days ago.</p>
+  </div>
+</div>
+<p>At the same time, the list of services listed in the pricing data shows 202 services. 36 services are missing from the pricing data. It seems that some services &lsquo;in preview&rsquo; do not have a pricing file. Services that are really a grouping of tools, like mainframe migration and Well Architected tool, also miss pricing.</p>
+<h2 id="which-service-run-in-which-region">Which service run in which region?</h2>
+
+<div class="box notices cstyle note">
+  <div class="box-label"><i class="fa-fw fas fa-exclamation-circle"></i> Oups</div>
+  <div class="box-content">
+<p>There is a mistake in the AWS pricing files: LAX is not an AWS region, yet it is returned as one.</p>
+  </div>
+</div>
+<p>There is a lot of white in the graph, more than I expected. Many services are available only in one region! How can that be possible, I expect AWS to have disaster recovery for each service, even the one running in a single region. My guess (another one) is that if, for example, CostExplorer starts to fail in us-east-1, it would automatically replicate in another region, and maybe the price list would be updated too.</p>
+<p>
+<a href="#image-30da2984c415f0844afd261d70b01d05" class="lightbox-link">
+<img src="../../articles/2023-03-08-services/2023-03-05-4.svg" alt="Services to region mapping" style="height: auto; width: auto;" loading="lazy">
+</a>
+<a href="javascript:history.back();" class="lightbox" id="image-30da2984c415f0844afd261d70b01d05">
+<img src="../../articles/2023-03-08-services/2023-03-05-4.svg" alt="Services to region mapping" class="lightbox-image" loading="lazy">
+</a></p>
+
+            <footer class="footline">
+            </footer>
+          </article>
+        </div>
+      </main>
+    </div>
+    <script src="../../js/clipboard.min.js?1754129584" defer></script>
+    <script src="../../js/perfect-scrollbar.min.js?1754129584" defer></script>
+    <script src="../../js/theme.js?1754129584" defer></script>
+  </body>
+</html>

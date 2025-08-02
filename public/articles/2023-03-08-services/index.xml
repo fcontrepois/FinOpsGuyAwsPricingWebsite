@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Investigating services - March 2023 on AWS pricing made clearer (kind of)</title>
+    <link>http://localhost:1313/articles/2023-03-08-services/index.html</link>
+    <description>Recent content in Investigating services - March 2023 on AWS pricing made clearer (kind of)</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language><atom:link href="http://localhost:1313/articles/2023-03-08-services/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

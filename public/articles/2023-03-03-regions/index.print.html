@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.148.2">
+    <meta name="generator" content="Relearn 5.11.2+tip">
+    <meta name="description" content="AWS Pricing made understandable">
+    <meta name="author" content="Frank Contrepois">
+    <title>Investigating regions - March 2023 :: AWS pricing made clearer (kind of)</title>
+    <link href="http://localhost:1313/articles/2023-03-03-regions/index.html" rel="canonical" type="text/html" title="Investigating regions - March 2023 :: AWS pricing made clearer (kind of)">
+    <link href="../../articles/2023-03-03-regions/index.xml" rel="alternate" type="application/rss+xml" title="Investigating regions - March 2023 :: AWS pricing made clearer (kind of)">
+    <link href="../../images/logo.png?1754129584" rel="icon" type="image/png">
+    <!-- https://github.com/filamentgroup/loadCSS/blob/master/README.md#how-to-use -->
+    <link href="../../css/fontawesome-all.min.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/fontawesome-all.min.css?1754129584" rel="stylesheet"></noscript>
+    <link href="../../css/nucleus.css?1754129584" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/auto-complete.css?1754129584" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar.min.css?1754129584" rel="stylesheet">
+    <link href="../../css/fonts.css?1754129584" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../css/fonts.css?1754129584" rel="stylesheet"></noscript>
+    <link href="../../css/theme.css?1754129584" rel="stylesheet">
+    <link href="../../css/theme-auto.css?1754129584" rel="stylesheet" id="variant-style">
+    <link href="../../css/variant.css?1754129584" rel="stylesheet">
+    <link href="../../css/print.css?1754129584" rel="stylesheet" media="print">
+    <link href="../../css/format-print.css?1754129584" rel="stylesheet">
+    <link href="../../css/ie.css?1754129584" rel="stylesheet">
+    <script src="../../js/url.js?1754129584"></script>
+    <script src="../../js/variant.js?1754129584"></script>
+    <script>
+      // hack to let hugo tell us how to get to the root when using relativeURLs, it needs to be called *url= for it to do its magic:
+      // https://github.com/gohugoio/hugo/blob/145b3fcce35fbac25c7033c91c1b7ae6d1179da8/transform/urlreplacers/absurlreplacer.go#L72
+      window.index_js_url="../../index.search.js";
+      var root_url="../../";
+      var baseUri=root_url.replace(/\/$/, '');
+      // translations
+      window.T_Copy_to_clipboard = 'Copy to clipboard';
+      window.T_Copied_to_clipboard = 'Copied to clipboard!';
+      window.T_Copy_link_to_clipboard = 'Copy link to clipboard';
+      window.T_Link_copied_to_clipboard = 'Copied link to clipboard!';
+      window.T_No_results_found = 'No results found for \u0022{0}\u0022';
+      window.T_N_results_found = '{1} results found for \u0022{0}\u0022';
+      // some further base stuff
+      var baseUriFull='http:\/\/localhost:1313/';
+      window.variants && variants.init( [ 'auto', 'relearn-light', 'relearn-dark', 'learn', 'neon', 'blue', 'green', 'red' ] );
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/vega@5.22.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.21.2"></script>
+<script src="https://cdn.jsdelivr.net/npm/arquero@latest"></script>
+
+<style media="screen">
+   
+  .vega-actions a {
+    margin-right: 5px;
+  }
+</style>
+  </head>
+  <body class="mobile-support print disableInlineCopyToClipboard" data-url="../../articles/2023-03-03-regions/index.html">
+    <div id="body" class="default-animation">
+      <div id="sidebar-overlay"></div>
+      <div id="toc-overlay"></div>
+      <nav id="topbar" class="highlightable">
+        <div>
+          <div id="breadcrumbs">
+            <span id="sidebar-toggle-span">
+              <a href="#" id="sidebar-toggle" class="topbar-link" title='Menu (CTRL+ALT+n)'><i class="fas fa-bars fa-fw"></i></a>
+            </span>
+            <ol class="links" itemscope itemtype="http://schema.org/BreadcrumbList">
+              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><a itemprop="item" href="../../index.html"><span itemprop="name">Home page</span></a><meta itemprop="position" content="1"> > </li>
+              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><a itemprop="item" href="../../articles/index.html"><span itemprop="name">Articles</span></a><meta itemprop="position" content="2"> > </li>
+              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement"><span itemprop="name">Investigating regions - March 2023</span><meta itemprop="position" content="3"></li>
+            </ol>
+          </div>
+        </div>
+      </nav>
+      <main id="body-inner" class="highlightable default" tabindex="-1">
+        <div class="flex-block-wrapper">
+          <div id="head-tags">
+          </div>
+          <article class="default">
+<h1 id="investigating-regions---march-2023">Investigating regions - March 2023</h1>
+
+
+<div class="box notices cstyle warning">
+  <div class="box-label"><i class="fa-fw fas fa-skull-crossbones"></i> Warning!</div>
+  <div class="box-content">
+<p>AWS pricing is inconsistent across services. For example, in Feb 2023, S3 pricing is incomplete for South Africa and some services price list include the China region while most do not.</p>
+  </div>
+</div>
+<p>Data valid on the 4 March 2023</p>
+<hr/>
+<h2 id="intro">Intro</h2>
+<p>Regions are important for AWS pricing as each region has a price list; the same product in different regions can (and often does) have a different price.</p>
+<h2 id="finding-some-ways-to-compare-prices-per-region">Finding some ways to compare prices per region</h2>
+<p>S3 is, with EC2, one of the oldest (mature) services of AWS. One Gigabyte of S3 storage is delivered in the say way in any region. I assume that differences in price between regions are due to the regions&rsquo; specific factors, for example real-estate prices, energy costs, and probably taxes.</p>
+<p>Now that I think I found a good the unit of measure, let&rsquo;s see how much the price changes per region.</p>
+<p>
+<a href="#image-828266d4f90b5a1db17f08b9411491d4" class="lightbox-link">
+<img src="../../articles/2023-03-03-regions/2023-03-05-1.svg" alt="S3 first GB price" style="height: auto; width: auto;" loading="lazy">
+</a>
+<a href="javascript:history.back();" class="lightbox" id="image-828266d4f90b5a1db17f08b9411491d4">
+<img src="../../articles/2023-03-03-regions/2023-03-05-1.svg" alt="S3 first GB price" class="lightbox-image" loading="lazy">
+</a></p>
+
+<div class="box notices cstyle tip">
+  <div class="box-label"><i class="fa-fw fas fa-lightbulb"></i> Tip</div>
+  <div class="box-content">
+<p>You can access monthly updated data and graphs on regions by going to the <a href="../../regions">Regions page</a>. From there, at the bottom of the page, you can deep dive into each region.</p>
+  </div>
+</div>
+<p>It seems that multiple regions have exacly the same price, as if there were buckets of regions.
+Let&rsquo;s see if this grouping is the same when using the price of one hour of t3.micro (one of the simplest instance type, available everywhere).</p>
+<p>
+<a href="#image-870ef9612c7ff1b1f44126aeccd1d372" class="lightbox-link">
+<img src="../../articles/2023-03-03-regions/2023-03-05-2.svg" alt="t3.micro price per region" style="height: auto; width: auto;" loading="lazy">
+</a>
+<a href="javascript:history.back();" class="lightbox" id="image-870ef9612c7ff1b1f44126aeccd1d372">
+<img src="../../articles/2023-03-03-regions/2023-03-05-2.svg" alt="t3.micro price per region" class="lightbox-image" loading="lazy">
+</a></p>
+<p>No! The prices are distributed differently.</p>
+<p>I am surprise by <a href="http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/" target="_blank">GovCloud East 1 (and 2)</a>. It is one of the costliest region for storage, but kind of average for t3.micro; maybe because in <a href="http://aws.frankcontrepois.com.s3-website-us-east-1.amazonaws.com/regions/us-gov-east-1/" target="_blank">GovCloud</a> the data needs higher levels of admin and protection over what is normally available in the commercial cloud, while running a VM does not have such overhead.</p>
+<h2 id="not-all-regions-are-created-equal-in-term-of-services">Not all regions are created equal (in term of services)</h2>
+<p>The other important topic about regions is that not every region has every service, some regions have more services than other.</p>
+<p>
+<a href="#image-b1efabf3fcf713a3c58619b0e45276aa" class="lightbox-link">
+<img src="../../articles/2023-03-03-regions/2023-03-05-3.svg" alt="Number of services per region" style="height: auto; width: auto;" loading="lazy">
+</a>
+<a href="javascript:history.back();" class="lightbox" id="image-b1efabf3fcf713a3c58619b0e45276aa">
+<img src="../../articles/2023-03-03-regions/2023-03-05-3.svg" alt="Number of services per region" class="lightbox-image" loading="lazy">
+</a></p>
+
+<div class="box notices cstyle note">
+  <div class="box-label"><i class="fa-fw fas fa-exclamation-circle"></i> Oups</div>
+  <div class="box-content">
+<p>There is a mistake in the AWS pricing files: LAX is not an AWS region, yet it is returned as one.</p>
+  </div>
+</div>
+<p>
+<a href="#image-5c292277b1853bdf58f4e27ea2325b4e" class="lightbox-link">
+<img src="../../articles/2023-03-03-regions/2023-03-05-4.svg" alt="Services to region mapping" style="height: auto; width: auto;" loading="lazy">
+</a>
+<a href="javascript:history.back();" class="lightbox" id="image-5c292277b1853bdf58f4e27ea2325b4e">
+<img src="../../articles/2023-03-03-regions/2023-03-05-4.svg" alt="Services to region mapping" class="lightbox-image" loading="lazy">
+</a></p>
+<h2 id="are-there-regions-with-all-the-services">Are there regions with all the services?</h2>
+<p>None, us-east-1 does not have it all!</p>
+<p>My assumption that us-east-1 has everything is proven wrong.
+Based on the pricing data, us-east-1 does not have:</p>
+<ul>
+<li>Device Farm</li>
+<li>Ground Station</li>
+<li>IoT 1-click</li>
+<li>Honeycode</li>
+</ul>
+<h2 id="services-available-in-all-regions">Services available in all regions</h2>
+<ul>
+<li>Certificate Manager</li>
+<li>CloudFormation</li>
+<li>CloudTrail</li>
+<li>CodeDeploy</li>
+<li>Config</li>
+<li>Database Migration service&hellip;strange</li>
+<li>Events</li>
+<li>Lambda. It feels like AWS is using old EC2 hardware for Lambda</li>
+<li>SQS</li>
+<li>Secret Manager</li>
+<li>System Manager</li>
+<li>X-ray (!!!)</li>
+<li>API Gateway</li>
+<li>CloudWatch</li>
+<li>DynamoDB</li>
+<li>EC2
+<ul>
+<li>Data Transfer (obvious)</li>
+<li>ELB</li>
+<li>VPC</li>
+</ul>
+</li>
+<li>Elastic Container Registry - ECR</li>
+<li>ECF, what is that?</li>
+<li>EFS</li>
+<li>ES (Elastic Search I guess)</li>
+<li>ElastiCache</li>
+<li>Kinesis</li>
+<li>RDS</li>
+<li>RedShift</li>
+<li>S3, including Glacier Deep Archive</li>
+<li>SNS</li>
+<li>SWF</li>
+<li>States</li>
+<li>Elastic Map Reduce (that&rsquo;s a surprise)</li>
+<li>KMS</li>
+</ul>
+<h2 id="sustainability">Sustainability</h2>
+<p>The third important element is how green is a datacentre? Unfortunatly the data is not easily available, but I will search and see how to include being green as part of this page.</p>
+
+            <footer class="footline">
+            </footer>
+          </article>
+        </div>
+      </main>
+    </div>
+    <script src="../../js/clipboard.min.js?1754129584" defer></script>
+    <script src="../../js/perfect-scrollbar.min.js?1754129584" defer></script>
+    <script src="../../js/theme.js?1754129584" defer></script>
+  </body>
+</html>
